@@ -1,0 +1,11 @@
+gradio>=6,<7
+transformers
+accelerate
+bitsandbytes
+sentencepiece
+huggingface_hub
+jinja2
+pydantic>=2
+pandas
+matplotlib
+torch
