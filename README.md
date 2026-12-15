@@ -1,5 +1,11 @@
 # Mawid · موعد — AI clinic assistant
 
+[![Open the live demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mohammad-Aldemaiji/mawid-clinic-assistant/blob/main/notebooks/run_demo_colab.ipynb)
+
+**▶ [Launch the live demo](https://colab.research.google.com/github/Mohammad-Aldemaiji/mawid-clinic-assistant/blob/main/notebooks/run_demo_colab.ipynb)**:
+opens in Google Colab. Choose *Runtime → Change runtime type → T4 GPU*, then *Runtime → Run all*, and open the
+`gradio.live` link it prints (chat + dashboard).
+
 An Arabic-first assistant for a clinic network. It answers questions about prices, hours, insurance and clinic
 policies from a policy document, with citations. It handles booking, cancelling and rescheduling, refuses medical
 advice, and sends emergencies to 997. It runs on **ALLaM-7B-Instruct**, with a live dashboard.

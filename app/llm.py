@@ -41,8 +41,8 @@ class AllamTokenizer:
 
         env.globals["raise_exception"] = raise_exception
         self.template = env.from_string(config["chat_template"])
-        self.bos_text = config.get("bos_token", "<s>")
-        self.eos_text = config.get("eos_token", "</s>")
+        b = config.get("bos_token", "<s>"); self.bos_text = b["content"] if isinstance(b, dict) else b
+        e = config.get("eos_token", "</s>"); self.eos_text = e["content"] if isinstance(e, dict) else e
         self.eos_id = self.sp.eos_id()
 
     def count(self, text):
