@@ -729,6 +729,8 @@ footer { display: none !important; }
 .fine { font-size:11.5px; color: var(--faint); margin:8px 0 0; }
 
 /* Conversation */
+.free-note { margin-top:6px !important; display:inline-block; background:#FDF2DF; color:#A86A12 !important; font-size:12px !important;
+  padding:3px 10px; border-radius:6px; }
 .conv-h h4 { margin:0; } .conv-h p { margin:0; font-size:12.5px; color:var(--muted); }
 #chatbot { border:none !important; background:#FAFBFD !important; }
 #chatbot .message { font-size:15px; }
@@ -818,7 +820,10 @@ def build_demo():
                     # Centre: conversation
                     with gr.Column(scale=6, min_width=420, elem_classes="card"):
                         with gr.Row(elem_classes="conv-h"):
-                            gr.HTML('<h4>Conversation</h4><p>Answers come only from the clinic\'s policy documents, with sources</p>')
+                            gr.HTML('<h4>Conversation</h4><p>Answers come only from the clinic\'s policy documents, with sources</p>'
+                                    + ('' if MODEL is not None else
+                                       '<p class="free-note">Free demo: answers show the matching policy passage. '
+                                       'The full version writes answers with ALLaM-7B on a GPU.</p>'))
                             clear = gr.Button("Clear", size="sm", scale=0, elem_id="clear")
                         chatbot = gr.Chatbot(height=500, show_label=False, elem_id="chatbot")
                         with gr.Row(elem_classes="slot-row"):
